@@ -9,19 +9,18 @@
   var base = img.getAttribute("src").replace(/kit\d\.jpg.*$/, "");
   function kit() { return document.querySelector('input[name="kit"]:checked').value; }
   // Keeps the ad parameters (UTMs) from the page URL
-  function setLink() {
+  function goToCheckout() {
     var link = links[kit()];
-    if (!link) { btn.removeAttribute("href"); return; }
+    if (!link) return;
     var u = new URL(link);
     new URLSearchParams(location.search).forEach(function (v, k) { if (!u.searchParams.has(k)) u.searchParams.append(k, v); });
-    btn.href = u.toString();
+    location.href = u.toString();
   }
   function update() {
-    setLink();
     img.src = base + "kit" + kit() + ".jpg";
     document.querySelectorAll(".kit").forEach(function (k) { k.classList.toggle("on", k.querySelector("input").checked); });
   }
   document.querySelectorAll('input[name="kit"]').forEach(function (r) { r.addEventListener("change", update); });
-  btn.addEventListener("click", setLink);
+  btn.addEventListener("click", goToCheckout);
   update();
 })();
